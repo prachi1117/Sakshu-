@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sakshi 💖 Chetan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  background:radial-gradient(circle at top,#1b2735,#090a0f);
+  color:#fff;overflow:hidden;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  padding:25px;
+  text-align:center;
+  animation:fade 1.2s ease;
+}
+.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.name{
+  font-family:'Great Vibes',cursive;
+  font-size:58px;
+  color:#ffd6e0;
+  animation:glow 2.5s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff9a9e}
+  to{text-shadow:0 0 35px #ffdde1}
+}
+.btn{
+  margin-top:22px;
+  padding:12px 28px;
+  border-radius:30px;
+  border:none;
+  background:linear-gradient(45deg,#ff758c,#ff7eb3);
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+input{
+  padding:12px;
+  width:260px;
+  border-radius:25px;
+  border:none;
+  text-align:center;
+}
+
+/* cake */
+.cake{
+  width:220px;height:130px;
+  background:#ffb6c1;
+  border-radius:0 0 25px 25px;
+  position:relative;margin:20px 0;
+  box-shadow:0 0 20px rgba(255,192,203,0.5) inset;
+}
+.cake:before{
+  content:'';position:absolute;
+  top:-35px;width:220px;height:35px;
+  background:#fff;border-radius:25px 25px 0 0;
+}
+.candle{width:6px;height:30px;background:#fff;
+  position:absolute;top:-65px;left:50%}
+.flame{
+  width:12px;height:12px;background:orange;
+  border-radius:50%;position:absolute;
+  top:-14px;left:-3px;
+  animation:flicker 0.3s infinite alternate, neonGlow 1s infinite alternate;
+}
+@keyframes flicker{to{transform:scale(1.3)}}
+@keyframes neonGlow{
+  0%{box-shadow:0 0 5px #fff,0 0 15px #ff9a9e;}
+  50%{box-shadow:0 0 15px #fff,0 0 30px #ff758c;}
+  100%{box-shadow:0 0 5px #fff,0 0 15px #ff9a9e;}
+}
+
+/* cake cut animation */
+.cake.cut{
+  animation:shakeCake 0.8s ease forwards;
+}
+@keyframes shakeCake{
+  0%{transform:rotate(0deg) scale(1);}
+  20%{transform:rotate(-15deg) scale(1.05);}
+  40%{transform:rotate(10deg) scale(1.05);}
+  60%{transform:rotate(-8deg) scale(1.05);}
+  80%{transform:rotate(5deg) scale(1.05);}
+  100%{transform:rotate(0deg) scale(1);}
+}
+
+/* kiss */
+.kiss{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:0}
+  to{transform:translateY(-10vh);opacity:1}
+}
+
+/* typing */
+#typing{
+  margin-top:20px;
+  font-size:15px;
+  line-height:1.9;
+  min-height:220px;
+}
+
+/* rose */
+.rose{
+  font-size:50px;
+  margin-top:10px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  to{transform:scale(1.2)}
+}
+
+/* confetti */
+.confetti{
+  position:absolute;width:8px;height:8px;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh)}
+  to{transform:translateY(110vh)}
+}
+
+/* marry buttons */
+.marry-btns{
+  display:flex;
+  gap:15px;
+  margin-top:25px;
+}
+.yes{background:linear-gradient(45deg,#4caf50,#81c784)}
+.no{background:linear-gradient(45deg,#ff5252,#ff867f)}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 : CAKE -->
+<div class="page active" id="p1">
+  <div class="name">Sakshi</div>
+  <div class="cake" id="cake">
+    <div class="candle"><div class="flame"></div></div>
+  </div>
+  <button class="btn" onclick="cutCake()">Cut the Cake 🎂</button>
+</div>
+
+<!-- PAGE 2 : HAPPY BIRTHDAY -->
+<div class="page" id="p2">
+  <div class="name">Happy Birthday</div>
+  <h2>Sakshi 🌷</h2>
+  <p style="margin-top:20px;line-height:1.8">
+    Tumhari muskaan meri duniya ka<br>
+    sabse khoobsurat hissa hai 💖
+  </p>
+  <button class="btn" onclick="go(3)">Next 💞</button>
+</div>
+
+<!-- PAGE 3 : PASSWORD -->
+<div class="page" id="p3">
+  <h3>Password Locked 🔒</h3>
+  <p style="margin:15px 0">
+    Apni relationship me<br>
+    kab aaye the?<br>
+    date batao 🙂
+  </p>
+  <input id="pass" placeholder="17 January 2025">
+  <button class="btn" onclick="check()">Unlock 💘</button>
+  <div id="msg"></div>
+</div>
+
+<!-- PAGE 4 : KISS -->
+<div class="page" id="p4">
+  <div style="font-size:45px;animation:pulse 1s infinite">💋</div>
+  <p style="margin-top:15px">
+    Meri hi ho…<br>
+    aur meri hi rahogi 😌
+  </p>
+  <button class="btn" onclick="startGift()">Last Gift 🎁</button>
+</div>
+
+<!-- PAGE 5 : GIFT (TYPING + ROSE + KISSES) -->
+<div class="page" id="p5">
+  <div class="name">For You 💝</div>
+  <div class="rose">🌹</div>
+  <div id="typing"></div>
+</div>
+
+<!-- PAGE 6 : MARRY ME -->
+<div class="page" id="p6">
+  <div class="name">Sakshi 💍</div>
+  <h2 style="margin-top:10px">Will you marry me? 🥹</h2>
+  <div class="marry-btns">
+    <button class="btn yes" onclick="whatsappYes()">YES 💖</button>
+    <button class="btn no" onclick="whatsappNo()">NO 🙈</button>
+  </div>
+</div>
+
+<!-- SONG -->
+<audio id="song" src="mySong.mp3" loop></audio>
+
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+}
+
+function cutCake(){
+ document.getElementById("song").play();
+ if(navigator.vibrate) navigator.vibrate([200,100,200]);
+
+ let cake=document.getElementById("cake");
+ cake.classList.add("cut");
+
+ for(let i=0;i<35;i++){
+   let c=document.createElement("div");
+   c.className="confetti";
+   c.style.left=Math.random()*100+"vw";
+   c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+   document.body.appendChild(c);
+ }
+
+ setTimeout(()=>go(2),1200);
+}
+
+function check(){
+ let v=document.getElementById("pass").value.toLowerCase();
+ if(v.includes("17")&&v.includes("january")&&v.includes("2025")){
+   if(navigator.vibrate) navigator.vibrate([300,150,300]);
+   setTimeout(()=>go(4),800);
+ }else{
+   document.getElementById("msg").innerHTML="😏 Galat… thoda yaad karo!";
+ }
+}
+
+function startGift(){
+ go(5);
+ startTyping();
+ for(let i=0;i<20;i++){
+   let k=document.createElement("div");
+   k.className="kiss";
+   k.innerHTML="💋";
+   k.style.left=Math.random()*100+"vw";
+   k.style.animationDuration=(4+Math.random()*4)+"s";
+   document.body.appendChild(k);
+ }
+}
+
+let giftText =
+"I LOVE YOU MERI BACCHI 🥹🫶\n\n" +
+"MERI GUDIYA RANI,\n" +
+"pehle jaisi ho jaa please 🥹\n\n" +
+"Jaise pehle raat ko video call karte the,\n" +
+"wo moments kitne pyaare the,\n" +
+"hamari life ke… 💖\n\n" +
+"Hehehe baccha,\nI LOVE YOU 🌷🥹🫶";
+
+let i=0;
+function startTyping(){
+ let t=document.getElementById("typing");
+ if(i < giftText.length){
+   t.innerHTML += giftText[i]==="\n" ? "<br>" : giftText[i];
+   i++;
+   if(navigator.vibrate) navigator.vibrate(20);
+   setTimeout(startTyping,55);
+ }else{
+   setTimeout(()=>go(6),1500);
+ }
+}
+
+function whatsappYes(){
+ let msg = encodeURIComponent(
+   "YES ❤️\nMain tumse shaadi karna chahti hoon 🥹🫶"
+ );
+ window.location.href = "https://wa.me/916359409790?text="+msg;
+}
+function whatsappNo(){
+ let msg = encodeURIComponent(
+   "Abhi nahi… par tum mere liye bahut special ho 💖"
+ );
+ window.location.href = "https://wa.me/916359409790?text="+msg;
+}
+</script>
+
+</body>
+</html>
